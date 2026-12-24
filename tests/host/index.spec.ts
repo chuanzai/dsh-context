@@ -5,22 +5,18 @@ import {fileURLToPath} from 'node:url'
 import {Context} from '@deepseek-ai/cordis'
 import SessionStore, {type Session} from '@deepseek-ai/dsh-session'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import {afterEach, beforeEach, describe, test, vi} from 'vitest'
+import {afterEach, describe, test, vi} from 'vitest'
 import {createFallbackActivityDefinition, createFallbackHeadersDefinition, createFallbackTimelineDefinition} from '../../src/host/fallback'
 import {apply, inject, name} from '../../src/host/index'
 import {decodeKindOfBlock, firstTokenTimeOfStream, isTokenChunk, replaceRangeOf, streamTimingOf} from '../../src/host/logShapes'
-import {setRecomFetcher} from '../../src/host/recoms'
 import {createContextTimelineDefinition} from '../../src/host/timeline'
 import {BASELINE_DSH_VERSION} from '../../src/shared/version'
 import {captureLogs, until} from './helpers/backfill'
 import {appendRealEnvelopes} from './helpers/events'
-import {isolatePluginHome, seedPriceBook} from './helpers/pluginHome'
-import {stubRecoms} from './helpers/recoms'
+import {isolatePluginHome} from './helpers/pluginHome'
 import {withTempHome} from './helpers/tempHome'
 
-seedPriceBook(isolatePluginHome())
-
-beforeEach(stubRecoms)
+isolatePluginHome()
 
 describe('index', () => {
   const plugin = {name, inject, apply} as never
@@ -46,7 +42,6 @@ describe('index', () => {
   }
 
   afterEach(() => {
-    setRecomFetcher(null)
     vi.unstubAllGlobals()
   })
 
@@ -222,7 +217,6 @@ describe('index', () => {
 
     test('backfill overview-cache shard write failures warn with cause and keep completion pending without a success line', async () => {
       await withTempHome('dsh-context-shard-write-fail-', async home => {
-        seedPriceBook(home)
         const blocked = join(home, 'storages', 'dsh-context', 'overview-cache.v3')
         await mkdir(join(home, 'storages', 'dsh-context'), {recursive: true})
         await writeFile(blocked, 'occupied by a regular file')

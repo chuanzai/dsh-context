@@ -5,11 +5,10 @@ import {type SessionEvent} from '@deepseek-ai/dsh-session'
 import {SessionProjectionRegistry} from '@deepseek-ai/dsh-session-projection'
 import z from '@deepseek-ai/schemastery'
 import {describe, test} from 'vitest'
-import {ATTACHMENT_ROUTE, BACKFILL_ROUTE, BALANCE_ROUTE, COMMANDS_ROUTE, DETAIL_ROUTE, FLEET_ROUTE, OVERVIEW_ROUTE, SKILLS_ROUTE} from '../../src/client/apiRoutes'
+import {ATTACHMENT_ROUTE, BACKFILL_ROUTE, COMMANDS_ROUTE, DETAIL_ROUTE, FLEET_ROUTE, OVERVIEW_ROUTE, SKILLS_ROUTE} from '../../src/client/apiRoutes'
 import {createContextActivityDefinition} from '../../src/host/activity'
 import {ATTACHMENT_ROUTE as HOST_ATTACHMENT_ROUTE} from '../../src/host/attachment'
 import {nextSliceSize, watchActivityBackfill, type FoldPool, BACKFILL_ROUTE as HOST_BACKFILL_ROUTE} from '../../src/host/backfill'
-import {BALANCE_ROUTE as HOST_BALANCE_ROUTE} from '../../src/host/balance'
 import {COMMANDS_ROUTE as HOST_COMMANDS_ROUTE} from '../../src/host/commandPages'
 import {Config, DEFAULT_BOUNDS, resolveBounds, volatileField} from '../../src/host/config'
 import {DETAIL_ROUTE as HOST_DETAIL_ROUTE} from '../../src/host/detail'
@@ -763,7 +762,6 @@ describe('apiRoutes', () => {
       for (const [host, client] of [
         [HOST_DETAIL_ROUTE, DETAIL_ROUTE],
         [HOST_COMMANDS_ROUTE, COMMANDS_ROUTE],
-        [HOST_BALANCE_ROUTE, BALANCE_ROUTE],
         [HOST_FLEET_ROUTE, FLEET_ROUTE],
         [HOST_SKILLS_ROUTE, SKILLS_ROUTE],
         [HOST_BACKFILL_ROUTE, BACKFILL_ROUTE],
@@ -814,7 +812,6 @@ describe('config', () => {
         defaultOverviewRange: '30d',
         fleetTab: 'show',
         sessionPanelCard: 'show',
-        balanceSource: 'account',
         promptPrefix: '',
         promptSuffix: '',
       })
@@ -856,7 +853,6 @@ describe('config', () => {
         'defaultOverviewRange',
         'fleetTab',
         'sessionPanelCard',
-        'balanceSource',
         'promptPrefix',
         'promptSuffix',
       ])
@@ -872,7 +868,6 @@ describe('config', () => {
         overviewAutoSteps: '50',
         defaultOverviewRange: 'bogus',
         sessionPanelCard: 'visible',
-        balanceSource: 'bogus',
         promptPrefix: 7,
         promptSuffix: {},
       } as unknown as Config)
@@ -881,7 +876,6 @@ describe('config', () => {
       assert.equal(deref(resolved.overviewAutoSteps), '100')
       assert.equal(deref(resolved.defaultOverviewRange), '30d')
       assert.equal(deref(resolved.sessionPanelCard), 'show', 'an unknown card arm degrades to show')
-      assert.equal(deref(resolved.balanceSource), 'account', 'an unknown source degrades to the account arm')
       assert.equal(deref(resolved.promptPrefix), '', 'a non-string prompt value degrades to the empty default')
       assert.equal(deref(resolved.promptSuffix), '')
       const stored = Config({
@@ -893,7 +887,6 @@ describe('config', () => {
         defaultOverviewRange: '7d',
         fleetTab: 'hide',
         sessionPanelCard: 'hide',
-        balanceSource: 'api',
         promptPrefix: 'Be terse.',
         promptSuffix: 'Sign as Atlas.',
       }) as unknown as Record<string, unknown>
@@ -907,11 +900,10 @@ describe('config', () => {
           'defaultOverviewRange',
           'fleetTab',
           'sessionPanelCard',
-          'balanceSource',
           'promptPrefix',
           'promptSuffix',
         ].map(key => deref(stored[key])),
-        ['hide', 'tps', 'count', 'hide', 'off', '7d', 'hide', 'hide', 'api', 'Be terse.', 'Sign as Atlas.'],
+        ['hide', 'tps', 'count', 'hide', 'off', '7d', 'hide', 'hide', 'Be terse.', 'Sign as Atlas.'],
       )
     })
   })

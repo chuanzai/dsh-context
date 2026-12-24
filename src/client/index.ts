@@ -26,7 +26,6 @@ import {watchSidebarContextTab} from './sidebar'
 import {installFallbackStyles} from './styleSheets'
 import {resetTimelineDetailStores} from './timelineSource'
 import {watchGate} from './toggleGate'
-import {resetVersionSource} from './versionSource'
 import {makeViewKit} from './viewkit'
 import './styles/tailwind.css'
 import './styles/base.css'
@@ -51,7 +50,6 @@ import './styles/pulseFiles.css'
 import './styles/overview.css'
 import './styles/contextPanel.css'
 import './styles/dateRange.css'
-import './styles/recom.css'
 
 const NS = 'dsh-context'
 
@@ -82,7 +80,6 @@ function apply(ctx: ClientCtx): void {
       resetTimelineDetailStores()
       resetShadowWatches()
       clearAttachmentPaths()
-      resetVersionSource()
       resetCostRefresh()
       disposeRetention()
     },

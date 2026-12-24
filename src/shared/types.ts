@@ -226,7 +226,6 @@ export interface PluginSettings {
   defaultOverviewRange: DefaultOverviewRange
   fleetTab: FleetTab
   sessionPanelCard: SessionPanelCard
-  balanceSource: BalanceSource
   promptPrefix: string
   promptSuffix: string
 }
@@ -618,25 +617,6 @@ export interface HeaderEpochContent {
   system?: string
   systemBlocks?: Array<{text: string}>
   tools: Array<{name: string; description?: string; schema?: unknown}>
-}
-
-export interface PlatformBalanceEntry {
-  currency: string
-  total: number
-  granted: number
-  toppedUp: number
-}
-
-export interface PlatformBalance {
-  isAvailable: boolean
-  balances: PlatformBalanceEntry[]
-}
-
-export type BalanceSource = 'account' | 'api'
-
-export interface PlatformBalances {
-  account: PlatformBalance | null
-  api: PlatformBalance | null
 }
 
 export interface BackfillSessionIssue {

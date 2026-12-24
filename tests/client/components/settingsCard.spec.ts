@@ -53,7 +53,6 @@ describe('settingsCard', () => {
       overviewRange: '30d',
       fleetTab: 'show',
       sessionPanelCard: 'show',
-      balanceSource: 'account',
       promptPrefix: '',
       promptSuffix: '',
       writable: true,
@@ -97,7 +96,7 @@ describe('settingsCard', () => {
       await m.unmount()
     })
 
-    test('renders the thirteen selects and the two prompt text rows across three titled groups — no card chrome', async () => {
+    test('renders the twelve selects and the two prompt text rows across three titled groups — no card chrome', async () => {
       const m = await mount(h(PluginConfigCard, {useContextSettings: hookFor(stateOf({status: 'loading', writable: false}))}))
       assertElementExists(m.container, '.lc-settings-prefs')
       const groups = queryAll(m.container, '.lc-settings-group')
@@ -107,7 +106,7 @@ describe('settingsCard', () => {
         [DICT_EN['settings.group.entry'], DICT_EN['settings.group.view'], DICT_EN['settings.group.prompt']],
       )
       const selects = queryAll<HTMLButtonElement>(m.container, '.lc-settings-select')
-      assert.equal(selects.length, 13)
+      assert.equal(selects.length, 12)
       assert.ok(
         selects.every(s => s.disabled),
         'loading is not ready: the rows are disabled',
@@ -267,17 +266,6 @@ describe('settingsCard', () => {
       )
       await click(sortItems[4])
       commit('defaultFileSort', 'name')
-
-      assert.ok(text(m.container).includes(DICT_EN['settings.balanceSource']))
-      assert.ok(text(selects[12]).includes(DICT_EN['balance.account']))
-      await click(selects[12])
-      const balanceItems = menuItems()
-      assert.deepEqual(
-        balanceItems.map(i => text(i)),
-        [DICT_EN['balance.account'], DICT_EN['balance.api']],
-      )
-      await click(balanceItems[1])
-      commit('balanceSource', 'api')
 
       await click(selects[4])
       const rangeItems = menuItems()

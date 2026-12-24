@@ -52,7 +52,6 @@ import {makeErrorBoundary} from './errorBoundary'
 import {EVENT_FILTERS, eventFilterLabelOf, makeEventList, type EventKindFilter} from './events'
 import {makeFileCard, type FileFilter} from './fileCard'
 import {makePluginInfo} from './pluginInfo'
-import {makeRecomCard} from './recomCard'
 import {makeRequestDetail} from './requestDetail'
 import {SkeletonPlot} from './skeleton'
 import {makeLegend, makeStackedBar} from './stackedBar'
@@ -101,7 +100,6 @@ export function makeContextView(ctx: ClientCtx, kit: ViewKit, settings: ContextS
   const StatsTiming = makeStatsTiming(kit, Donut)
   const StatsTokens = makeStatsTokens(kit, Donut)
   const PluginInfo = makePluginInfo(kit, ctx)
-  const RecomCard = makeRecomCard(kit, ctx)
   const UpgradeGate = makeUpgradeGate(kit)
   const DetailNote = makeDetailNote(kit)
   const ContextBrowser = makeContextBrowser(kit, StackedBar, settings)
@@ -821,7 +819,6 @@ export function makeContextView(ctx: ClientCtx, kit: ViewKit, settings: ContextS
             />
             <div className="lc-col">
               <PluginInfo />
-              <RecomCard key={typeof sessionId === 'string' ? sessionId : undefined} />
             </div>
           </div>
         )}

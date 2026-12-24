@@ -11,7 +11,6 @@ Install or update the `dsh-context` plugin on [DeepSeek Harness](https://www.dee
 ## What's New
 
 (The important user-facing changes)
-(Except anything about "recoms".)
 
 ### Features
 

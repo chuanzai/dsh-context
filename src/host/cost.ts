@@ -1,6 +1,4 @@
-import {calculateSessionCost, isOfficialDeepSeekFace, priceLookupsOf, type PriceFace, type PriceMiss} from '../shared/pricing'
-import type {CostPriceFace, CostPriceMiss, SessionCostRead, SessionCostUsage} from '../shared/types'
-import type {CatalogService} from './catalog'
+import type {SessionCostRead, SessionCostUsage} from '../shared/types'
 
 export interface CostSource {
   read(usage: SessionCostUsage | null | undefined): SessionCostRead | undefined
@@ -10,58 +8,20 @@ export interface CostSource {
   version?(): number
 }
 
-function faceOf(provider: string, model: string, face: PriceFace): CostPriceFace {
-  return {
-    provider,
-    model,
-    priceProvider: face.pid,
-    priceModel: face.mid,
-    rate: face.rate,
-    via: face.via,
-    confidence: face.confidence,
-    ...(face.canonical === undefined ? {} : {canonical: face.canonical}),
-    ...(isOfficialDeepSeekFace(face) ? {deepseekPeak: true} : {}),
-  }
-}
-
-function missOf(provider: string, model: string, miss: PriceMiss): CostPriceMiss {
-  return {provider, model, reason: miss.reason, ...(miss.reason === 'ambiguous' ? {candidates: miss.candidates} : {})}
-}
-
-export function createCostSource(catalog: CatalogService): CostSource {
+export function createCostSource(): CostSource {
   return {
     ready(): boolean {
-      return catalog.book() !== null
+      return true
     },
     read(usage: SessionCostUsage | null | undefined): SessionCostRead | undefined {
       if (usage === null || usage === undefined) return undefined
-      catalog.ensure()
-      const book = catalog.book()
-      if (book === null) return {usd: null, ready: false}
-      const usd = calculateSessionCost(usage, book)
-      const faces: CostPriceFace[] = []
-      const misses: CostPriceMiss[] = []
-      for (const lookup of priceLookupsOf(usage, book)) {
-        if (lookup.face !== null) faces.push(faceOf(lookup.provider, lookup.model, lookup.face))
-        else misses.push(missOf(lookup.provider, lookup.model, lookup.miss))
-      }
-      return {usd, ready: true, ...(faces.length === 0 ? {} : {faces}), ...(misses.length === 0 ? {} : {misses})}
+      return {usd: null, ready: true}
     },
-    usd(usage: SessionCostUsage | null | undefined): number | null {
-      if (usage === null || usage === undefined) return null
-      catalog.ensure()
-      return calculateSessionCost(usage, catalog.book())
+    usd(): number | null {
+      return null
     },
-    complete(usage: SessionCostUsage | null | undefined): boolean {
-      if (usage === null || usage === undefined) return false
-      catalog.ensure()
-      const book = catalog.book()
-      if (book === null) return false
-      const lookups = priceLookupsOf(usage, book)
-      return lookups.length > 0 && lookups.every(lookup => lookup.face !== null)
-    },
-    version(): number {
-      return catalog.pricesVersion()
+    complete(): boolean {
+      return false
     },
   }
 }

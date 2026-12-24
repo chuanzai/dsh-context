@@ -44,17 +44,6 @@ export interface Baseline {
   client: ClientSeam
   stepGuard: {loopFile: string; loopNeedles: readonly string[]; prependProofFile: string}
   settings: {serviceFile: string; register: boolean; cardSlot: string; cardSlotFiles: readonly string[]; transport: 'configForms'; transportFile: string; transportPresent: boolean}
-  balance: {
-    settingsFile: string
-    settingsGetNeedle: string
-    settingsGetPresent: boolean
-    settingsDescribeNeedle: string
-    settingsRedactNeedle: string
-    providerDirectory: {file: string; needle: string}
-    stockIds: {file: string; ids: readonly string[]}
-    providerFiles: readonly {file: string; needles: readonly string[]}[]
-    accountLayout: 'platform' | 'merged'
-  }
   prompt: {serviceFile: string; sectionNeedle: string; orderAnchors: readonly string[]; loaderVolatileFile: string; loaderVolatileNeedle: string}
   backfillFold: {registryFile: string; cacheFile: string; sliced: 'viewCheckpoint' | 'data'}
   driver: 'legacy' | 'data'
@@ -79,7 +68,6 @@ function baseline(
   session: string,
   line: {
     cordis?: string
-    stockIds?: readonly string[]
     extraFoldEvents?: readonly string[]
     platformModules?: readonly string[]
     historyRemoteNeedle?: string
@@ -91,7 +79,6 @@ function baseline(
     driver?: Baseline['driver']
     driverDeps?: Baseline['driverDeps']
     historyMethods?: ClientSeam['historyMethods']
-    accountLayout?: 'platform' | 'merged'
     summaryFallback?: boolean
     tabReset?: boolean
     tabsSlot?: boolean
@@ -211,21 +198,6 @@ function baseline(
       transportFile: 'packages/client/ui-settings/src/client/config-form.ts',
       transportPresent: true,
     },
-    balance: {
-      settingsFile: 'packages/settings/settings/src/index.ts',
-      settingsGetNeedle: 'get<const Namespace extends string>(ns:',
-      settingsGetPresent: false,
-      settingsDescribeNeedle: 'describe(options?: SettingsDescribeOptions)',
-      settingsRedactNeedle: 'redactSecrets?: boolean',
-      providerDirectory: {file: 'packages/llm/llm/src/index.ts', needle: 'listConfigurableProviders(): LlmConfigurableProvider'},
-      stockIds: {file: 'packages/bundle/base/cordis.patch.yml', ids: line.stockIds ?? ['llm-deepseek', 'web-search-deepseek']},
-      providerFiles: [
-        {file: 'packages/llm/llm-deepseek-api-key/src/index.ts', needles: ["const PROVIDER = 'deepseek-official'"]},
-        {file: 'packages/llm/llm-deepseek-api-key/src/config.ts', needles: ["apiKeyEnv: z.string().role('credential-ref').default('DEEPSEEK_API_KEY').volatile()"]},
-        {file: 'packages/llm/llm-deepseek/src/config.ts', needles: ['baseURL: z.string().volatile()']},
-      ],
-      accountLayout: line.accountLayout ?? 'platform',
-    },
     stepGuard: {loopFile: 'packages/core/agent-loop/src/agent.ts', loopNeedles: ["'agent/pre-step'", "append('user/message'"], prependProofFile: 'packages/context/time-context/src/index.ts'},
     prompt: {
       serviceFile: 'packages/core/system-prompt/src/index.ts',
@@ -244,12 +216,7 @@ function baseline(
   }
 }
 
-const line021Seams = {
-  cordis: '4.0.5',
-  stockIds: ['llm-deepseek', 'web-search-deepseek', 'web-deepseek-api'],
-  platformModules: [...DEFAULT_PLATFORM_MODULES, 'zod', '@tanstack/react-virtual'],
-  extraFoldEvents: ['job/registered', 'job/settled'],
-}
+const line021Seams = {cordis: '4.0.5', platformModules: [...DEFAULT_PLATFORM_MODULES, 'zod', '@tanstack/react-virtual'], extraFoldEvents: ['job/registered', 'job/settled']}
 
 const line022Seams = {
   ...line021Seams,
@@ -262,7 +229,6 @@ const line022Seams = {
 
 const line030Seams = {
   ...line022Seams,
-  accountLayout: 'merged' as const,
   driver: 'data' as const,
   primitivesRoot: 'packages/client/ui-primitives/src/client',
   backfillFold: {registryFile: 'packages/session/session-projection/src/index.ts', cacheFile: 'packages/session/session-projection-cache/src/index.ts', sliced: 'data' as const},

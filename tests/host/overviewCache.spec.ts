@@ -15,6 +15,7 @@ import {
   type DurableIdentity,
 } from '../../src/host/overviewCache'
 import {stableHashOf, type HostSession} from '../../src/host/overviewCorpus'
+import {NODE_FILE_IO} from '../../src/host/storage'
 
 interface WriteCounts {
   writes: number
@@ -238,6 +239,20 @@ describe('overviewCache', () => {
     assert.equal(identityKey(undefined), '?')
     assert.equal(identityKey(identityOf('/a', 2, 3)), '/a\u00002\u00003')
     assert.equal(identityKey({revision: 'seg:2'}), 'revision\u0000seg:2')
+  })
+
+  test('the node file io writes through a temp file and reads back', async () => {
+    await mkdir('.tmp', {recursive: true})
+    const root = await mkdtemp(join('.tmp', 'dsh-context-storage-io-'))
+    try {
+      const path = join(root, 'nested', 'cache.json')
+      await NODE_FILE_IO.write(path, '{"a":1}')
+      assert.equal(await NODE_FILE_IO.read(path), '{"a":1}')
+      const {readdir} = await import('node:fs/promises')
+      assert.deepEqual(await readdir(join(root, 'nested')), ['cache.json'], 'the temp file leaves no residue')
+    } finally {
+      await rm(root, {recursive: true, force: true})
+    }
   })
 
   test('missing and malformed target shards read as empty', async () => {

@@ -291,13 +291,11 @@ describe('contextView.projectionGuards', () => {
       const tab = await mount(h(View, {useProjection: projections}))
       assertElementCount(tab.container, '.lc-stats', 1, 'the tab keeps the context stats')
       assertElementCount(tab.container, '.lc-pi-grid', 1, 'the tab keeps the plugin info')
-      assertElementCount(tab.container, '.lc-recom', 1, 'the tab keeps the recom card')
       await tab.unmount()
 
       const panel = await mount(h(View, {host: 'sidebar', useProjection: projections}))
       assertElementCount(panel.container, '.lc-stats', 0, 'the panel drops the context stats')
       assertElementCount(panel.container, '.lc-pi-grid', 0, 'the panel drops the plugin info')
-      assertElementCount(panel.container, '.lc-recom', 0, 'the panel drops the recom card')
       assertElementCount(panel.container, '.lc-head > .lc-card', 2, 'the head row keeps its two donut cards')
       assertElementCount(panel.container, '.lc-head > .lc-col-donut', 2, 'token usage and timing')
       await panel.unmount()

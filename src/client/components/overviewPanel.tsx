@@ -22,7 +22,6 @@ import {openPluginSettings, openSessionVia, seatKeyOf, type ClientCtx} from '../
 import type {ContextSettings} from '../settings'
 import {readSkillCatalog} from '../skills'
 import type {ViewKit} from '../viewkit'
-import {makeBalanceCapsule} from './balanceCapsule'
 import {StepPick} from './browserPick'
 import {ClearableInput} from './clearableInput'
 import {makeDateRange} from './dateRange'
@@ -38,7 +37,6 @@ import {makeOverviewTokens} from './overviewTokens'
 import {makeOverviewUsage} from './overviewUsage'
 import {useStatsCardLink} from './statsLink'
 import {makeStatsTiming} from './statsTiming'
-import {makeUpdatePill} from './updatePill'
 import {useLazyMount} from './useLazyMount'
 
 export interface OverviewPanelProps {
@@ -68,7 +66,6 @@ export function makeOverviewPanel(ctx: ClientCtx, kit: ViewKit, settings: Contex
   const subscribeSettings = settings.store.subscribe.bind(settings.store)
   const Heatmap = makeHeatmap(kit)
   const OverviewCard = makeOverviewCard(kit)
-  const BalanceCapsule = makeBalanceCapsule(kit, settings)
   const DateRange = makeDateRange(kit)
   const OverviewTokens = makeOverviewTokens(kit, Donut)
   const StatsTiming = makeStatsTiming(kit, Donut)
@@ -76,7 +73,6 @@ export function makeOverviewPanel(ctx: ClientCtx, kit: ViewKit, settings: Contex
   const OverviewProjects = makeOverviewProjects(kit)
   const OverviewSkills = makeOverviewSkills(kit)
   const OverviewTally = makeOverviewTally(kit)
-  const UpdatePill = makeUpdatePill(kit, ctx)
   const ErrorBoundary = makeErrorBoundary(t)
 
   function activeLocale(): string {
@@ -254,8 +250,6 @@ export function makeOverviewPanel(ctx: ClientCtx, kit: ViewKit, settings: Contex
                 <IconSettings size={14} />
                 {t('plugin.settings')}
               </button>
-              <BalanceCapsule />
-              <UpdatePill />
               {backfill !== null &&
                 (fold !== 'idle' || unreadable > 0) &&
                 (retryable ? (

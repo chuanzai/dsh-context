@@ -4,8 +4,6 @@ import {createContextActivityDefinition} from './activity'
 import {watchAttachmentChannel} from './attachment'
 import {createToolAttribution} from './attribution'
 import {watchActivityBackfill} from './backfill'
-import {watchBalanceChannel} from './balance'
-import {createCatalogService} from './catalog'
 import {makeColdReadGate} from './coldRead'
 import {createColdTimelineStates} from './coldTimeline'
 import {watchCommandPageChannel} from './commandPages'
@@ -26,14 +24,12 @@ import {watchOverviewRoute} from './overview'
 import {createOverviewCache} from './overviewCache'
 import {observeOf, type ObserveSession} from './postRoute'
 import {watchPromptInjection} from './promptInjection'
-import {watchRecomChannel} from './recoms'
 import {createReserveSource} from './reservePolicy'
 import {watchSkillCatalog} from './skills'
 import {watchSnapshotRoute} from './snapshotRoute'
 import {watchStepIdentity} from './stepIdentity'
 import {createContextTimelineDefinition} from './timeline'
 import {detectHarnessVersion} from './version'
-import {watchVersionChannel} from './versionRoute'
 import {watchDetailPresence} from './watchRoute'
 
 export const name = 'dsh-context'
@@ -45,18 +41,8 @@ export const inject = ['sessionProjections']
 export {Config} from './config'
 export function apply(ctx: Context, config: Config): void {
   const coldReads = makeColdReadGate()
-  const catalog = createCatalogService()
-  const pricing = createCostSource(catalog)
+  const pricing = createCostSource()
   const harnessVersion = detectHarnessVersion(ctx)
-  ctx.effect(
-    () => () => {
-      catalog.dispose()
-    },
-    'dsh-context: catalog cache',
-  )
-  watchVersionChannel(ctx, catalog)
-  watchBalanceChannel(ctx, harnessVersion ?? '0.0.0')
-  watchRecomChannel(ctx, {warm: true})
   watchSkillCatalog(ctx)
   watchFleetChannel(ctx, coldReads)
   watchAttachmentChannel(ctx, coldReads)
@@ -109,9 +95,6 @@ export function apply(ctx: Context, config: Config): void {
     ownCache: cache,
     config,
     autoStart: true,
-    onStart: () => {
-      catalog.ensure()
-    },
     onChange: () => {
       if (warmTimer !== null) return
       warmTimer = setTimeout(() => {
@@ -130,7 +113,7 @@ export {startFoldWorkerChannel}
 
 export type {Category, ContextEventRecord, RequestRecord, Snapshot, ContextTimeline, SurfaceNode} from '../shared/types'
 export type {ActivityDay, ContextActivity, ContextHeaders, HeaderRecord, HeaderTool, ContextTimelineDetail, TimelineCounts, TimelineLast} from '../shared/types'
-export type {PlatformBalance, PlatformBalanceEntry, SkillInfo} from '../shared/types'
+export type {SkillInfo} from '../shared/types'
 export type {ActivityState} from './activity'
 export type {TimelineState} from './foldState'
 export type {HeadersState} from './headers'

@@ -434,7 +434,6 @@ describe('settings', () => {
         overviewRange: '30d',
         fleetTab: 'show',
         sessionPanelCard: 'show',
-        balanceSource: 'account',
         promptPrefix: '',
         promptSuffix: '',
         writable: false,
@@ -584,7 +583,6 @@ describe('settings', () => {
           defaultOverviewRange: '7d',
           fleetTab: 'hide',
           sessionPanelCard: 'hide',
-          balanceSource: 'api',
           promptPrefix: 'Be terse.',
           promptSuffix: 'Sign as Atlas.',
         },
@@ -605,7 +603,6 @@ describe('settings', () => {
         overviewRange: '7d',
         fleetTab: 'hide',
         sessionPanelCard: 'hide',
-        balanceSource: 'api',
         promptPrefix: 'Be terse.',
         promptSuffix: 'Sign as Atlas.',
         writable: true,
@@ -641,7 +638,6 @@ describe('settings', () => {
       assert.equal(defaults.overviewAutoSteps(), '200')
       assert.equal(defaults.defaultOverviewRange(), '7d')
       assert.equal(defaults.sessionPanelCard(), 'show')
-      assert.equal(defaults.balanceSource(), 'account')
     })
 
     test('an unavailable snapshot keeps parsed preferences; any other status reads as loading', () => {
@@ -671,7 +667,6 @@ describe('settings', () => {
           overviewRange: '30d',
           fleetTab: 'show',
           sessionPanelCard: 'show',
-          balanceSource: 'account',
           promptPrefix: '',
           promptSuffix: '',
           writable: false,
@@ -697,7 +692,6 @@ describe('settings', () => {
             defaultOverviewRange: 'week',
             fleetTab: 7,
             sessionPanelCard: 'visible',
-            balanceSource: 'credit',
             promptPrefix: 9,
             promptSuffix: {},
           },
@@ -716,7 +710,6 @@ describe('settings', () => {
       assert.equal(s.defaultOverviewRange(), '30d')
       assert.equal(s.fleetTab(), 'show')
       assert.equal(s.sessionPanelCard(), 'show')
-      assert.equal(s.balanceSource(), 'account', 'an unknown source degrades to the account arm')
       assert.equal(s.store.getSnapshot().promptPrefix, '', 'a non-string prompt value degrades to the empty default')
       assert.equal(s.store.getSnapshot().promptSuffix, '')
     })
@@ -749,7 +742,6 @@ describe('settings', () => {
       s.set('sessionPanelCard', 'hide')
       s.set('overviewAutoSteps', '100')
       s.set('defaultOverviewRange', 'today')
-      s.set('balanceSource', 'api')
       s.set('promptPrefix', 'drafted')
       s.attach(new TestSettingsScope({status: 'ready', value: {defaultFileSort: 'latest'}, writable: false}))
       assert.equal(s.defaultPlacement(), 'tab', 'the in-session choice survives a section without the field')
@@ -762,7 +754,6 @@ describe('settings', () => {
       assert.equal(s.sessionPanelCard(), 'hide', 'the in-session panel card choice survives a section without the field')
       assert.equal(s.overviewAutoSteps(), '100', 'the in-session auto-overview choice survives a section without the field')
       assert.equal(s.defaultOverviewRange(), 'today', 'the in-session overview range survives a section without the field')
-      assert.equal(s.balanceSource(), 'api', 'the in-session balance source survives a section without the field')
       assert.equal(s.store.getSnapshot().promptPrefix, 'drafted', 'the in-session prompt text survives a section without the field')
     })
 
@@ -850,7 +841,6 @@ describe('settings', () => {
         overviewRange: '30d',
         fleetTab: 'show',
         sessionPanelCard: 'show',
-        balanceSource: 'account',
         promptPrefix: '',
         promptSuffix: '',
         writable: true,

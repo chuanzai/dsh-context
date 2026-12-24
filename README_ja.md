@@ -26,27 +26,6 @@
 
 [![dsh-context と DeepSeek Harness：コンテキストの構成、変遷、マルチ Agent チーム](https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/video-cover.jpg)](https://www.bilibili.com/video/BV1bn4K6TEEV/)
 
-## ❤️ スポンサー
-
-> [ここに掲載しませんか？](mailto:liang.bowen.123@qq.com)
-
-<details open>
-<summary>折りたたむ</summary>
-
-dsh-context の継続的な開発を支援してくださるスポンサー各社に感謝します：
-
-| スポンサー                                                                                                                                                                                                                                                               | 概要                                                                                                                                                                                                                                                                                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/zilliz-cloud.png" alt="Zilliz Cloud" width="96" height="96">](https://dsh-context.dev/c/zilliz-cloud)                                                                                | **Zilliz Cloud**<br>Milvus の開発元によるフルマネージドベクトルデータベース。知識ベース、セマンティック検索、Agent の記憶を手軽に構築できます。 **[無料トライアル →](https://dsh-context.dev/c/zilliz-cloud)**                                                                                                                                                                          |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/fastai.png" alt="FastAI" width="96" height="96">](https://dsh-context.dev/c/fastai)                                                                                                  | **FastAI**<br>Alibaba Cloud・Tencent Cloud 提携チャネルの企業向け大規模言語モデル API。法人振込・請求書に対応し、登録で 100 万 Token 進呈、DeepSeek が 30% オフ。 **[登録する →](https://dsh-context.dev/c/fastai)**                                                                                                                                                                    |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/modelgo.png" alt="ModelGo" width="96" height="96">](https://modelgo.ai/?utm_source=dsh-context&utm_medium=sponsorship&utm_content=readme&campaign_id=dsh-context&ad_group_id=readme) | **ModelGo**<br>エンタープライズ向け AI モデル API。1 つのキーで Claude、GPT、Gemini、DeepSeek などの人気モデルや画像・音声・動画のマルチモーダルモデルを利用可能。DeepSeek V4.1 Flash が 40% オフ、初回チャージで最大 25 ドルの特典。 **[登録する →](https://modelgo.ai/?utm_source=dsh-context&utm_medium=sponsorship&utm_content=readme&campaign_id=dsh-context&ad_group_id=readme)** |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/88api.png" alt="88API" width="96" height="96">](https://dsh-context.dev/c/88api)                                                                                                     | **88API**<br>1 つのキーで Claude、GPT、Gemini などの主要モデルに接続。従量課金で、請求書の発行にも対応します。 **[登録する →](https://dsh-context.dev/c/88api)**                                                                                                                                                                                                                        |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/subrouter.png" alt="SubRouter" width="96" height="96">](https://dsh-context.dev/c/subrouter)                                                                                         | **SubRouter**<br>1 つのキーで Claude、GPT、Gemini、DeepSeek など数百のモデルを呼び出せ、価格は公式より安価。登録時に 100 万 Token を進呈。 **[登録する →](https://dsh-context.dev/c/subrouter)**                                                                                                                                                                                        |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/cheso.png" alt="Cheso AI" width="96" height="96">](https://dsh-context.dev/c/cheso)                                                                                                  | **Cheso AI**<br>テンセントの AI 創作プラットフォーム。Agent とキャンバスの連携で PPT・ポスター・3D 作品・モーション動画を手軽に作成でき、登録で 2,000+ AI クレジットを進呈。 **[登録する →](https://dsh-context.dev/c/cheso)**                                                                                                                                                          |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/powercontext.png" alt="PowerContext" width="96" height="96">](https://dsh-context.dev/c/powercontext)                                                                                | **PowerContext**<br>OceanBase が公開するオープンソースの Agent 記憶・コンテキストエンジン。セッションをまたいで呼び出せ、SWE-bench Pro の実測で入力 Token が約 25% 減少しました。 **[GitHub →](https://dsh-context.dev/c/powercontext)**                                                                                                                                                |
-
-</details>
-
 ## インストール / 更新
 
 ### DeepSeek Harness の Web 版またはデスクトップ版にインストール
@@ -118,8 +97,6 @@ dsh plugin --profile web update dsh-context@latest
 | **Context Events**   | ウィンドウがいつ、なぜ変化したか。                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | **File Activity**    | Agent がファイルに対して何をしたか。                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | **コマンド実行**     | Agent がどのコマンドを実行し、各実行がどう終了し、主にどのプログラムを使ったか。                                                                                                                                                                                                                                                                                                                                                                                                              |
-
-費用の推定は、文書化された一連のルールに従います。[モデル価格のマッピング方法](docs/model-pricing-mapping.md)。
 
 タイトルの占有率と構成データは、チャット入力欄のコンテキストリングと同じ**公式 Token 計量プロジェクション**（`contextPressure` / `contextBreakdown`）から読み取るため、数値は常にリングと一致します。カードのパーセンテージは同じ占有率を小数点第 1 位まで表示したものです。
 
@@ -254,12 +231,6 @@ dsh plugin --profile web update dsh-context@latest
 ![Context コマンドを含むスラッシュメニュー](https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/context-command-entry.png)
 
 中央のダイアログに **Current Composition** カードと **Context browser** が表示されます。タブと同じ構成バー、ステップごとのセレクター、`vs previous turn` 差分バッジを備えています。
-
-![/context モーダル](https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/context-command.png)
-
-## ⚙️ 設定
-
-**Context** Preferences カードには、このプラグインのユーザー単位の設定を保存します。**コンテキストパネルの入口**（**Context** セッションタブ、右側の Sidebar パネル、その両方、または非表示。非表示では返信行のジャンプボタンも非表示）、**Fleet** タブ自体の表示 / 非表示スイッチ（コンテキストパネルの入口の影響を受けない）、セッションパネル内の**コンテキストカード**の表示 / 非表示スイッチ（オフにするとカード全体がセッションパネルに表示されません。返信行のジャンプ、タブ、`/context` は変わりません）、**Context Insights** ページのデフォルト期間（今日 / 過去 7 日 / 過去 30 日。デフォルトは過去 30 日。ページで期間プリセットをクリックするとこの設定に書き戻す）、タイムラインの粒度（Step/Turn）、タイムラインのモード（Total/Delta）、タイムラインの指標のデフォルト（所要時間 / 出力速度 / キャッシュヒット率 / 空。デフォルトは所要時間）、タイムラインの自動概要しきい値、Context Browser の比較基準、ツールと File Activity の並び順、Context Insights の表示 / 非表示スイッチです。このカードは **Plugins** ページにあります。サイドバーの **Plugins** 入口 → **dsh-context** プラグインパッケージのページ → **Configuration** セクション（カードはこの入口のリアルタイム Config フォームから提供）。**残高の表示元** 設定は、ピルに **DeepSeek アカウント残高** と **DeepSeek API 残高** のどちらを表示するかを選びます（デフォルトはアカウント）。読み取れない表示元は表示されません。
 
 **System Prompt · Prefix / Suffix** 行には自由なテキストを入力し、各セッションのシステムプロンプトの先頭 / 末尾に連結して、すべての Agent（サブ Agent を含む）に適用します。Harness 自身のプロンプト組み立てフローとともに適用される、デプロイ単位の役割設定または行動ルールです。変更は次のターンから有効になり、行を空欄にすると対応する設定を無効にできます。
 

@@ -27,9 +27,7 @@ import {
   flush,
   assertElementText,
   assertElementHasClasses,
-  assertElementAttribute,
 } from '../helpers/kit'
-import {stubVersion} from './versionHarness'
 
 describe('agentInspector', () => {
   const kit = makeKit()
@@ -452,8 +450,6 @@ describe('pluginInfo', () => {
     const globals = globalThis as Record<string, unknown>
     if (version === undefined) delete globals.__DSH_CTX_VERSION__
     else globals.__DSH_CTX_VERSION__ = version
-    const {resetVersionSource} = await import('../../../src/client/versionSource')
-    resetVersionSource()
     const mod = await import('../../../src/client/components/pluginInfo')
     return mod.makePluginInfo(kit, asClientCtx(ctx))
   }
@@ -464,8 +460,9 @@ describe('pluginInfo', () => {
   })
 
   describe('PluginInfo', () => {
-    test('dev build renders the static rows and never checks the version route', async () => {
-      const fetchMock = stubVersion('9.9.9')
+    test('renders the static rows and never fetches a version route', async () => {
+      const fetchMock = vi.fn(() => Promise.resolve({ok: true, json: async () => ({ok: true, value: {}})}))
+      vi.stubGlobal('fetch', fetchMock)
       const opened: string[] = []
       const ctx = new TestClientCtx({
         services: {
@@ -479,85 +476,39 @@ describe('pluginInfo', () => {
       const PluginInfo = await loadPluginInfo(undefined, ctx)
       const m = await mount(h(PluginInfo, {}))
       await flush()
-      assert.equal(fetchMock.mock.calls.length, 0)
+      assert.equal(fetchMock.mock.calls.length, 0, 'the plugin card never asks the network for a version')
       const rows = queryAll(m.container, '.lc-pi-row')
       assert.equal(rows.length, 3)
       assert.deepEqual(
         rows.map(r => query(r, '.lc-pi-label').textContent),
         ['Plugin', 'GitHub', 'Plugin Settings'],
       )
-      for (const row of rows) assertElementCount(row, '.lc-pi-label .lc-pi-labelicon', 1)
-      assertElementText(rows[0], '.lc-pi-value', 'dsh-context (v0.0.0-dev)')
+      for (const row of rows) assert.equal(queryAll(row, '.lc-pi-label .lc-pi-labelicon').length, 1)
+      assert.equal(query(rows[0], '.lc-pi-value').textContent, 'dsh-context (v0.0.0-dev)')
       assert.equal(rows[0].getAttribute('href'), 'https://github.com/bowenliang123/dsh-context')
       assert.equal(rows[0].getAttribute('target'), '_blank')
       assert.equal(rows[0].getAttribute('rel'), 'noreferrer')
-      assertElementText(rows[1], '.lc-pi-value', 'bowenliang123/dsh-context')
+      assert.equal(query(rows[0], '.lc-pi-value').getAttribute('title'), 'dsh-context (v0.0.0-dev)')
+      assert.equal(query(rows[1], '.lc-pi-value').textContent, 'bowenliang123/dsh-context')
       assert.equal(rows[2].getAttribute('href'), null)
       const hint = query(m.container, '.lc-pi-hint')
       assert.equal(hint.getAttribute('href'), 'https://github.com/bowenliang123/dsh-context')
       assert.equal(hint.getAttribute('target'), '_blank')
       assert.equal(hint.getAttribute('rel'), 'noreferrer')
-      assertElementCount(m.container, '.lc-pi-update', 0)
+      assert.equal(queryAll(m.container, '.lc-pi-update').length, 0)
       rows[0].click()
-      assert.deepEqual(opened, [], 'the name row stays a GitHub link while the build is current')
+      assert.deepEqual(opened, [], 'the name row stays a GitHub link')
       rows[2].click()
       assert.deepEqual(opened, ['dsh-context'], 'the settings row jumps through the Plugins panel navigator')
       await m.unmount()
     })
 
-    test('release build with a newer version appends the update chip', async () => {
-      const fetchMock = stubVersion('1.1.0')
+    test('a release build renders its packaged version without an update chip', async () => {
       const PluginInfo = await loadPluginInfo('1.0.0')
       const m = await mount(h(PluginInfo, {}))
       await flush()
-      assert.equal(fetchMock.mock.calls.length, 1)
-      assert.equal(String(fetchMock.mock.calls[0]?.[0]), 'api/dsh-context/version')
-      assert.deepEqual(JSON.parse((fetchMock.mock.calls[0]?.[1] as {body: string}).body), {})
       assert.ok(text(m.container).includes('dsh-context (v1.0.0)'))
-      assertElementText(m.container, '.lc-pi-update', '↑ v1.1.0')
-      await m.unmount()
-    })
-
-    test('release build with a newer version jumps the name row to the Plugins page', async () => {
-      stubVersion('1.1.0')
-      const opened: string[] = []
-      const ctx = new TestClientCtx({
-        services: {
-          pluginNavigation: {
-            openBundle: (name: string) => {
-              opened.push(name)
-            },
-          },
-        },
-      })
-      const PluginInfo = await loadPluginInfo('1.0.0', ctx)
-      const m = await mount(h(PluginInfo, {}))
-      await flush()
-      const rows = queryAll(m.container, '.lc-pi-row')
-      let prevented: boolean | null = null
-      m.container.addEventListener('click', event => {
-        prevented = (event as MouseEvent).defaultPrevented
-      })
-      rows[0].dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true}))
-      assert.deepEqual(opened, ['dsh-context'], 'the name row jumps through the Plugins panel navigator')
-      assert.equal(prevented, true, 'the GitHub repo link stays unpainted')
-      assert.equal(rows[0].getAttribute('href'), 'https://github.com/bowenliang123/dsh-context')
-      assertElementAttribute(rows[0], '.lc-pi-value', 'title', 'Update v1.1.0 is available — click to update on the Plugins page')
-      await m.unmount()
-    })
-
-    test('release build with a newer version keeps the repo link where the navigator is absent', async () => {
-      stubVersion('1.1.0')
-      const PluginInfo = await loadPluginInfo('1.0.0')
-      const m = await mount(h(PluginInfo, {}))
-      await flush()
-      const rows = queryAll(m.container, '.lc-pi-row')
-      let prevented: boolean | null = null
-      m.container.addEventListener('click', event => {
-        prevented = (event as MouseEvent).defaultPrevented
-      })
-      rows[0].dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true}))
-      assert.equal(prevented, false, 'the GitHub repo link keeps its default action')
+      assert.equal(queryAll(m.container, '.lc-pi-update').length, 0)
       await m.unmount()
     })
   })

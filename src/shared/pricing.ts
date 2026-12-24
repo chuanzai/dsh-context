@@ -446,22 +446,6 @@ function eachPricedEntry(value: unknown, visit: (entry: PricedEntry) => void): b
   return true
 }
 
-export function priceSourceOf(value: unknown): Record<string, unknown> | null {
-  const providers = new Map<string, Record<string, unknown>>()
-  const walked = eachPricedEntry(value, ({provider, model, cost, canonical}) => {
-    let models = providers.get(provider)
-    if (models === undefined) {
-      models = {}
-      providers.set(provider, models)
-    }
-    models[model] = {cost: {...cost}, ...(canonical === undefined ? {} : {canonical_model_id: canonical})}
-  })
-  if (!walked) return null
-  const out: Record<string, unknown> = {}
-  for (const [provider, models] of providers) out[provider] = {models}
-  return out
-}
-
 export function pricesBookOf(value: unknown): ModelBook | null {
   const prices: ModelPrices = {}
   const canonicalIds: Record<string, Record<string, string>> = {}

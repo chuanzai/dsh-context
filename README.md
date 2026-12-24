@@ -26,27 +26,6 @@
 
 [![dsh-context 与 DeepSeek Harness：上下文组成、演进与多 Agent 团队](https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/video-cover.jpg)](https://www.bilibili.com/video/BV1bn4K6TEEV/)
 
-## ❤️ 赞助商
-
-> [想让你的品牌出现在这里？](mailto:liang.bowen.123@qq.com)
-
-<details open>
-<summary>点击折叠</summary>
-
-感谢以下赞助商对 dsh-context 持续开发的支持：
-
-| 赞助商                                                                                                                                                                                                                                                                   | 简介                                                                                                                                                                                                                                                                                                                                 |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/zilliz-cloud.png" alt="Zilliz Cloud" width="96" height="96">](https://dsh-context.dev/c/zilliz-cloud)                                                                                | **Zilliz Cloud**<br>Milvus 原厂的全托管向量数据库，轻松构建知识库、语义搜索与 Agent 记忆。 **[免费试用 →](https://dsh-context.dev/c/zilliz-cloud)**                                                                                                                                                                                  |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/fastai.png" alt="FastAI" width="96" height="96">](https://dsh-context.dev/c/fastai)                                                                                                  | **FastAI**<br>阿里云腾讯云合作渠道，企业级大模型 API，支持对公付款与合规发票；注册送百万 Token，DeepSeek 7 折。 **[注册领取 →](https://dsh-context.dev/c/fastai)**                                                                                                                                                                   |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/modelgo.png" alt="ModelGo" width="96" height="96">](https://modelgo.ai/?utm_source=dsh-context&utm_medium=sponsorship&utm_content=readme&campaign_id=dsh-context&ad_group_id=readme) | **ModelGo**<br>企业级 AI 大模型 API，一个 API Key 调用 Claude、GPT、Gemini、DeepSeek 等热门模型及图片、语音、视频多模态模型；注册享 6 折 DeepSeek V4.1 Flash，首充最高赠 25 美元。 **[注册领取 →](https://modelgo.ai/?utm_source=dsh-context&utm_medium=sponsorship&utm_content=readme&campaign_id=dsh-context&ad_group_id=readme)** |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/88api.png" alt="88API" width="96" height="96">](https://dsh-context.dev/c/88api)                                                                                                     | **88API**<br>一个 Key 接入 Claude、GPT、Gemini 等主流模型，按量计费、可开票。 **[立即注册 →](https://dsh-context.dev/c/88api)**                                                                                                                                                                                                      |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/subrouter.png" alt="SubRouter" width="96" height="96">](https://dsh-context.dev/c/subrouter)                                                                                         | **SubRouter**<br>一个密钥用遍 Claude、GPT、Gemini、DeepSeek 等数百个模型，价格低于官方，注册送 100 万 Token。 **[注册领取 →](https://dsh-context.dev/c/subrouter)**                                                                                                                                                                  |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/cheso.png" alt="Cheso AI" width="96" height="96">](https://dsh-context.dev/c/cheso)                                                                                                  | **Cheso AI**<br>腾讯 AI 创意平台，Agent 与画布协作轻松创作 PPT、海报、3D 作品与动效视频；注册即送 2000+ 免费 AI 积分。 **[注册领取 →](https://dsh-context.dev/c/cheso)**                                                                                                                                                             |
-| [<img src="https://cdn.jsdelivr.net/gh/bowenliang123/dsh-context@main/docs/sponsors/powercontext.png" alt="PowerContext" width="96" height="96">](https://dsh-context.dev/c/powercontext)                                                                                | **PowerContext**<br>OceanBase 开源的 Agent 记忆与上下文引擎，跨会话召回，SWE-bench Pro 实测输入 Token 减少约 25%。 **[GitHub →](https://dsh-context.dev/c/powercontext)**                                                                                                                                                            |
-
-</details>
-
 ## 安装 / 更新
 
 ### 在 DeepSeek Harness 网页版或桌面版中安装
@@ -118,8 +97,6 @@ dsh plugin --profile web update dsh-context@latest
 | **Context Events**   | 上下文窗口何时以及为何发生变化。                                                                                                                                                                                                                                                                                                                      |
 | **File Activity**    | Agent 对你的文件做了什么。                                                                                                                                                                                                                                                                                                                            |
 | **命令执行**         | Agent 执行了哪些命令、每次运行如何结束、主要用到了哪些程序。                                                                                                                                                                                                                                                                                          |
-
-成本估算遵循一套有文档记录的规则：[模型定价如何映射](docs/model-pricing-mapping.md)。
 
 标题中的占用率和组成数据读取的都是与聊天输入框上下文环形图相同的**官方 Token 计量投影**（`contextPressure` / `contextBreakdown`），因此数值始终与环形图一致——卡片中的百分比就是同一占用率，精确显示到小数点后一位。
 
@@ -259,7 +236,7 @@ dsh plugin --profile web update dsh-context@latest
 
 ## ⚙️ 设置
 
-**Context** 偏好设置卡片保存此插件的用户级设置——**上下文面板入口**（**Context** 会话标签页、右侧 Sidebar 面板、两者，或隐藏——隐藏后回复行的跳转按钮也随之隐藏）、**Fleet** 标签页自身的显示 / 隐藏开关（不受上下文面板入口影响）、会话面板中**上下文卡片**的显示 / 隐藏开关（关闭后整个卡片都不在会话面板中显示；回复行跳转、Tab 与 `/context` 不受影响）、**上下文洞察**页面的默认时间范围（今天 / 近 7 天 / 近 30 天，默认近 30 天；在页面上点击时间范围预设会写回此项）、时间线粒度（Step/Turn）、时间线模式（Total/Delta）、时间线右轴指标（耗时 / 输出速度 / 缓存命中率 / 空白，默认耗时）、时间线自动总览阈值、Context Browser 对比基线、工具和 File Activity 排序，以及上下文洞察的显示 / 隐藏开关。该卡片位于 **Plugins** 页面：侧边栏的 **Plugins** 入口 → **dsh-context** 插件包页面 → **Configuration** 区域（卡片由该入口的实时 Config 表单提供）。**余额来源** 设置决定胶囊显示 **DeepSeek账号余额** 还是 **DeepSeek API余额**（默认账号）；不可读取的来源不显示。
+**Context** 偏好设置卡片保存此插件的用户级设置——**上下文面板入口**（**Context** 会话标签页、右侧 Sidebar 面板、两者，或隐藏——隐藏后回复行的跳转按钮也随之隐藏）、**Fleet** 标签页自身的显示 / 隐藏开关（不受上下文面板入口影响）、会话面板中**上下文卡片**的显示 / 隐藏开关（关闭后整个卡片都不在会话面板中显示；回复行跳转、Tab 与 `/context` 不受影响）、**上下文洞察**页面的默认时间范围（今天 / 近 7 天 / 近 30 天，默认近 30 天；在页面上点击时间范围预设会写回此项）、时间线粒度（Step/Turn）、时间线模式（Total/Delta）、时间线右轴指标（耗时 / 输出速度 / 缓存命中率 / 空白，默认耗时）、时间线自动总览阈值、Context Browser 对比基线、工具和 File Activity 排序，以及上下文洞察的显示 / 隐藏开关。该卡片位于 **Plugins** 页面：侧边栏的 **Plugins** 入口 → **dsh-context** 插件包页面 → **Configuration** 区域（卡片由该入口的实时 Config 表单提供）。
 
 **System Prompt · Prefix / Suffix** 行用于填写自由文本，并将其拼接到每个会话系统提示词的最前面 / 最后面，对所有 Agent（包括子 Agent）生效——它们是随 Harness 自身提示词组装流程一同应用的部署级角色设定或行为规则。修改从下一轮开始生效；将某行留空即可停用对应设置。
 

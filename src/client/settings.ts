@@ -1,5 +1,4 @@
 import type {
-  BalanceSource,
   DefaultDeltaBase,
   DefaultFileSort,
   DefaultGranularity,
@@ -46,7 +45,6 @@ export interface SettingsState {
   overviewRange: DefaultOverviewRange
   fleetTab: FleetTab
   sessionPanelCard: SessionPanelCard
-  balanceSource: BalanceSource
   promptPrefix: string
   promptSuffix: string
   writable: boolean
@@ -66,7 +64,6 @@ export interface ContextSettings {
   defaultOverviewRange(): DefaultOverviewRange
   fleetTab(): FleetTab
   sessionPanelCard(): SessionPanelCard
-  balanceSource(): BalanceSource
   attach(scope: SettingsScopeLike): () => void
   set(field: SettingsField, value: string): void
 }
@@ -84,7 +81,6 @@ type Prefs = {
   overviewRange?: DefaultOverviewRange
   fleetTab?: FleetTab
   sessionPanelCard?: SessionPanelCard
-  balanceSource?: BalanceSource
   promptPrefix?: string
   promptSuffix?: string
 }
@@ -111,7 +107,6 @@ function prefsOf(value: unknown): Prefs {
     ...(v.defaultOverviewRange === 'today' || v.defaultOverviewRange === '7d' || v.defaultOverviewRange === '30d' ? {overviewRange: v.defaultOverviewRange} : {}),
     ...(v.fleetTab === 'show' || v.fleetTab === 'hide' ? {fleetTab: v.fleetTab} : {}),
     ...(v.sessionPanelCard === 'show' || v.sessionPanelCard === 'hide' ? {sessionPanelCard: v.sessionPanelCard} : {}),
-    ...(v.balanceSource === 'account' || v.balanceSource === 'api' ? {balanceSource: v.balanceSource} : {}),
     ...(typeof v.promptPrefix === 'string' ? {promptPrefix: v.promptPrefix} : {}),
     ...(typeof v.promptSuffix === 'string' ? {promptSuffix: v.promptSuffix} : {}),
   }
@@ -132,7 +127,6 @@ export function createContextSettings(): ContextSettings {
     overviewRange: '30d',
     fleetTab: 'show',
     sessionPanelCard: 'show',
-    balanceSource: 'account',
     promptPrefix: '',
     promptSuffix: '',
     writable: false,
@@ -167,7 +161,6 @@ export function createContextSettings(): ContextSettings {
       overviewRange: prefs.overviewRange ?? (raw?.defaultOverviewRange === undefined ? state.overviewRange : '30d'),
       fleetTab: prefs.fleetTab ?? (raw?.fleetTab === undefined ? state.fleetTab : 'show'),
       sessionPanelCard: prefs.sessionPanelCard ?? (raw?.sessionPanelCard === undefined ? state.sessionPanelCard : 'show'),
-      balanceSource: prefs.balanceSource ?? state.balanceSource,
       promptPrefix: prefs.promptPrefix ?? (raw?.promptPrefix === undefined ? state.promptPrefix : ''),
       promptSuffix: prefs.promptSuffix ?? (raw?.promptSuffix === undefined ? state.promptSuffix : ''),
       writable: snap.writable,
@@ -196,7 +189,6 @@ export function createContextSettings(): ContextSettings {
     defaultOverviewRange: () => state.overviewRange,
     fleetTab: () => state.fleetTab,
     sessionPanelCard: () => state.sessionPanelCard,
-    balanceSource: () => state.balanceSource,
     attach(bound) {
       scope = bound
       sync(bound)

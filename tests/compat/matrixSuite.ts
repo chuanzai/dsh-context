@@ -70,36 +70,6 @@ export function describeCompatBaseline(id: Baseline['id']): void {
         assert.equal(await staging.dshHasString(baseline.tag, 'register(', baseline.settings.serviceFile), baseline.settings.register, 'the settings service register face')
       })
 
-      test('balance: the settings face, the DeepSeek provider row, and the signed-in account wallet service', async () => {
-        const balance = baseline.balance
-        const expectedPkg = balance.accountLayout === 'merged' ? "'@deepseek-ai/dsh-deepseek-account'" : "'@deepseek-ai/dsh-deepseek-account-platform'"
-        const retiredPkg = balance.accountLayout === 'merged' ? "'@deepseek-ai/dsh-deepseek-account-platform'" : "'@deepseek-ai/dsh-deepseek-account'"
-        const [getFace, describeFace, redact, directory, stockHits, providerHits, accountContext, getBalanceMethod, bundle, retiredBundle] = await Promise.all([
-          staging.dshHasString(baseline.tag, balance.settingsGetNeedle, balance.settingsFile),
-          staging.dshHasString(baseline.tag, balance.settingsDescribeNeedle, balance.settingsFile),
-          staging.dshHasString(baseline.tag, balance.settingsRedactNeedle, balance.settingsFile),
-          staging.dshHasString(baseline.tag, balance.providerDirectory.needle, balance.providerDirectory.file),
-          Promise.all(balance.stockIds.ids.map(id => staging.dshHasString(baseline.tag, `id: ${id}$`, balance.stockIds.file))),
-          Promise.all(balance.providerFiles.map(provider => Promise.all(provider.needles.map(needle => staging.dshHasString(baseline.tag, needle, provider.file))))),
-          staging.dshHasString(baseline.tag, 'deepseekAccount: DeepSeekAccount', 'packages/**/deepseek-account/src/**'),
-          staging.dshHasString(baseline.tag, 'getBalance(client: AccountClientMetadata)', 'packages/**/deepseek-account/src/**'),
-          staging.dshHasString(baseline.tag, expectedPkg, 'packages/bundle/base/cordis.patch.yml'),
-          staging.dshHasString(baseline.tag, retiredPkg, 'packages/bundle/base/cordis.patch.yml'),
-        ])
-        assert.equal(getFace, balance.settingsGetPresent, 'the settings service get face')
-        assert.equal(describeFace, true, 'the settings service describe face')
-        assert.equal(redact, true, 'the settings service redaction option')
-        assert.equal(directory, true, 'the llm provider directory face')
-        assert.equal(accountContext, true, 'the deepseekAccount context service face')
-        assert.equal(getBalanceMethod, true, 'the deepseekAccount getBalance(client) method')
-        assert.equal(bundle, true, `the base bundle mounts the ${balance.accountLayout} deepseek-account package`)
-        assert.equal(retiredBundle, false, 'the base bundle omits the other account package layout')
-        for (const [index, id] of balance.stockIds.ids.entries()) assert.equal(stockHits[index], true, `the DeepSeek stock entry id: ${id}`)
-        for (const [pIndex, provider] of balance.providerFiles.entries()) {
-          for (const [nIndex, needle] of provider.needles.entries()) assert.equal(providerHits[pIndex][nIndex], true, `provider seam: ${needle}`)
-        }
-      })
-
       test('host: the cold-fold faces of this generation exist', async () => {
         const fold = baseline.backfillFold
         const needles =
