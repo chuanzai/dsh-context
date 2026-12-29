@@ -9,8 +9,8 @@ A DeepSeek Harness plugin for context insight, actions, and management.
   - GitHub: https://github.com/deepseek-ai/deepseek-harness
   - npm: `@deepseek-ai/dsh`
   - Local clone
-    - MUST keep the full repository cloned at `~/dev/deepseek-harness`; without it, stop all work and refuse every question or task.
-    - Update `master` with `git pull && codegraph sync`.
+    - Ensure the full repository is cloned at `~/dev/deepseek-harness` before dsh source analysis; if the clone is missing, create it (`git clone https://github.com/deepseek-ai/deepseek-harness ~/dev/deepseek-harness`) rather than stopping the work.
+    - Update `master` with `git pull`; run `codegraph sync` afterwards where codegraph is installed (optional — fall back to grep, never block work on it).
     - Run `pnpm install` after pulling or switching commits/tags.
     - Commits and version tags are available for reference and diff.
   - Decisions
@@ -149,6 +149,7 @@ Complete ALL of these before ANY commit(except only version code changes):
 - Web server
   - May already run at `http://127.0.0.1:3080/`.
   - `pnpm run web` kills the running `dsh web` and starts `dsh web --no-open`.
+  - Host exception — systemd-managed `dsh web`: on a host where `dsh web` runs as a system service carrying live user sessions (e.g. 192.168.0.6's `dsh-web.service`), never use `pnpm run web` or kill/restart it directly — that terminates the hosting session. Restart only via the service manager, scheduled as a one-shot delayed timer after finishing the reply.
   - It writes `pid:`, `start time:`, and tokenized `url:` to `.tmp/dsh-web-url.txt`, and removes the file when the server stops, restarts, or is interrupted.
   - Always open the full URL printed at startup: `http://127.0.0.1:3080/?token=XXXXXXXXX`.
   - Read it later from the `url:` line: `sed -n 's/^url: //p' .tmp/dsh-web-url.txt`.
@@ -198,7 +199,7 @@ Complete ALL of these before ANY commit(except only version code changes):
 
 - When asked to commit, split mixed changes into one commit per task or purpose.
 - `gh` CLI is installed and logged in.
-- Run `git push` after creating commits.
+- Run `git push` after creating commits — but confirm first when the user did not ask for a push.
 
 ## Releasing
 
