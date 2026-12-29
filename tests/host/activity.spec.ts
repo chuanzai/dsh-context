@@ -860,8 +860,6 @@ describe('toolSources', () => {
         'todo_write',
         'subagent',
         'send_message',
-        'ralph',
-        'workflow',
         'run_code',
         'schedule_view',
         'schedule_edit',

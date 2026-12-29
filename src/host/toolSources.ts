@@ -55,8 +55,6 @@ export const FIRST_PARTY_SOURCES: Readonly<Record<string, string>> = Object.free
   send_message: '@deepseek-ai/dsh-tool-subagent-control',
   interrupt_agent: '@deepseek-ai/dsh-tool-subagent-control',
   list_agents: '@deepseek-ai/dsh-tool-subagent-control',
-  ralph: '@deepseek-ai/dsh-tool-ralph',
-  workflow: '@deepseek-ai/dsh-tool-workflow',
   run_code: '@deepseek-ai/dsh-tools',
   schedule_create: SCHEDULE_PACKAGE,
   schedule_list: SCHEDULE_PACKAGE,
